@@ -29,6 +29,9 @@ import AssignLeaves from "./pages/AssignLeaves";
 import StaffRegister from "./pages/StaffRegister";
 import CourseProgress from "./pages/CourseProgress";
 import TrackCourseProgress from "./pages/TrackCourseProgress";
+import AccountsLogin from "./pages/AccountsLogin";
+import AccountsDashboard from "./pages/AccountsDashboard";
+import DirectorFeeManagement from "./pages/DirectorFeeManagement";
 
 
 export const backendUrl = import.meta.env.VITE_BACKEND_URL;
@@ -232,6 +235,23 @@ function App() {
           element={
             <RoleProtect tokenKey="directorToken" redirectTo="/directorlogin">
              <TrackCourseProgress/>
+            </RoleProtect>
+          }
+        />
+        <Route
+          path="/director/fees"
+          element={
+            <RoleProtect tokenKey="directorToken" redirectTo="/directorlogin">
+              <DirectorFeeManagement />
+            </RoleProtect>
+          }
+        />
+        <Route path="/accountslogin" element={<AccountsLogin />} />
+        <Route
+          path="/accounts"
+          element={
+            <RoleProtect tokenKey="accountsToken" redirectTo="/accountslogin">
+              <AccountsDashboard />
             </RoleProtect>
           }
         />

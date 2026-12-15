@@ -7,6 +7,7 @@ import Studentsignup from "./pages/Studentsignup";
 import StudentLogin from "./pages/StudentLogin";
 import Profile from "./pages/Profile";
 import StudentMarks from "./pages/StudentMarks";
+import StudentFees from "./pages/StudentFees";
 import About from "./pages/About";
 import Department from "./pages/Department";
 import Contact from "./pages/Contact";
@@ -54,6 +55,14 @@ const App = () => {
             element={
               <StudentProtect>
                 <StudentMarks />
+              </StudentProtect>
+            }
+          />
+          <Route
+            path="/fees"
+            element={
+              <StudentProtect>
+                <StudentFees />
               </StudentProtect>
             }
           />

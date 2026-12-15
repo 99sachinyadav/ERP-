@@ -14,7 +14,9 @@ const authStudent = async (req,res,next)=>{
         const studentId= decodedToken.id;
         // console.log(studentId);
 
-        req.body.studentId = studentId
+        req.body = req.body || {};
+        req.studentId = studentId;
+        req.body.studentId = studentId;
 
         next();
     } catch (error) {

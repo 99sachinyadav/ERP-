@@ -61,6 +61,7 @@ const Navbar = () => {
         <Link to="/profile" className="hidden sm:block text-sm sm:text-2xl">
           PROFILE
         </Link>
+        <Link to="/fees" className="hidden sm:block text-sm sm:text-2xl">FEES</Link>
         <Link to="/about" className="hidden sm:block text-sm sm:text-2xl">
           ABOUT
         </Link>
@@ -141,6 +142,17 @@ const Navbar = () => {
             } pl-3 items-center`}
           >
             <h1 className="text-md font-semibold ml-6"> PROFILE</h1>
+          </div>
+          <hr className="w-full h-[1px]" />
+          <div
+            onClick={() => {
+              navigator("/fees"), setIsopen(false), setcolorbg("fees");
+            }}
+            className={`flex gap-8 h-12 ${
+              colorbg == "fees" ? "bg-pink-300 text-blue-900" : "bg-white"
+            } pl-3 items-center`}
+          >
+            <h1 className="text-md font-semibold ml-6"> FEES</h1>
           </div>
           <hr className="w-full h-[1px]" />
          

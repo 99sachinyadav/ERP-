@@ -1,5 +1,5 @@
 import express  from 'express'   
-import { adminLogin, deanLogin, directorLogin, getAllTeacher } from "../controller/teacherconroller.js"
+import { adminLogin, deanLogin, directorLogin, accountsLogin, getAllTeacher } from "../controller/teacherconroller.js"
 import { adminAuth } from '../middelware/adminAuth.js';
 import { updateTeacherPassword, updateStudentPassword, updateStaffPassword,assignHOD } from '../controller/admincontroller.js';
 import { changeSemesterorSection, changeStudentSection, removeSubjectFromSection } from '../controller/sectioncontroller.js';
@@ -12,6 +12,7 @@ const adminRouter = express.Router()
 adminRouter.post('/loginAdmin',adminLogin);
 adminRouter.post('/loginDean',deanLogin);
 adminRouter.post('/loginDirector',directorLogin);
+adminRouter.post('/loginAccounts',accountsLogin);
 adminRouter.get('/getAllTeacher',adminAuth,getAllTeacher);
 adminRouter.put('/updateTeacherPassword',adminAuth, updateTeacherPassword);
 adminRouter.put('/updateStudentPassword',adminAuth, updateStudentPassword);

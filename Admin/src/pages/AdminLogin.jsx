@@ -77,6 +77,14 @@ const AdminLogin = () => {
               >
                 Director Login
               </button>
+              <span className="text-slate-500">|</span>
+              <button
+                type="button"
+                onClick={() => navigate("/accountslogin")}
+                className="text-cyan-200 hover:text-white"
+              >
+                Accounts Login
+              </button>
             </div>
           </div>
         </div>

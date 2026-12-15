@@ -4,6 +4,7 @@ const roleSecrets = {
   ADMIN: () => process.env.ADMIN_EMAIL + process.env.ADMIN_PASSWORD,
   DEAN: () => process.env.DEAN_EMAIL + process.env.DEAN_PASSWORD,
   DIRECTOR: () => process.env.DIRECTOR_EMAIL + process.env.DIRECTOR_PASSWORD,
+  ACCOUNTS: () => process.env.ACCOUNTS_EMAIL + process.env.ACCOUNTS_PASSWORD,
 };
 
 const authRole = (...allowedRoles) => {
@@ -29,6 +30,8 @@ const authRole = (...allowedRoles) => {
           .json({ success: false, message: "role is not authorized" });
       }
 
+      req.body = req.body || {};
+      req.authRole = matchedRole;
       req.body.authRole = matchedRole;
       req.body.adminID = decodedToken.id;
       next();

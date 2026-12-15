@@ -273,6 +273,39 @@ const directorLogin = async (req, res) => {
   }
 };
 
+const accountsLogin = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    if (!email || !password) {
+      return res
+        .status(403)
+        .json({ sucess: false, message: "please enter full details" });
+    }
+    if (
+      email === process.env.ACCOUNTS_EMAIL &&
+      password === process.env.ACCOUNTS_PASSWORD
+    ) {
+      const accountsToken = generateToken(
+        process.env.ACCOUNTS_EMAIL + process.env.ACCOUNTS_PASSWORD
+      );
+      return res
+        .status(200)
+        .json({
+          sucess: true,
+          message: "accounts login sucessfully",
+          adminToken: accountsToken,
+        });
+    } else {
+      return res
+        .status(401)
+        .json({ sucess: false, message: "Invalid accounts credentials" });
+    }
+  } catch (error) {
+    console.log(error);
+    return res.status(203).json({ sucess: false, message: error.message });
+  }
+};
+
 //DONE
 const attendancebyTeacher = async (req, res) => {
   try {
@@ -1516,6 +1549,7 @@ export {
   adminLogin,
   deanLogin,
   directorLogin,
+  accountsLogin,
   attendancebyTeacher,
   updateTeacherInSection,
   getAllTeacher,

@@ -34,6 +34,13 @@ function Home() {
       path: "/profile",
       color: "from-amber-500 to-orange-600",
     },
+    {
+      title: "Fee Status & Receipts",
+      subtitle: "Track fees, discounts, deposits, and excess credit",
+      icon: "ri-bill-line",
+      path: "/fees",
+      color: "from-emerald-500 to-teal-600",
+    },
   ];
 
   return (

@@ -51,6 +51,12 @@ const DirectorDashboard = () => {
               >
                 Manage Leaves
               </Link>
+              <Link
+                to="/director/fees"
+                className="rounded-full bg-amber-400/25 border border-amber-200/40 px-4 py-2 text-sm font-semibold backdrop-blur hover:bg-amber-400/35"
+              >
+                Fee Management
+              </Link>
               <button
                 type="button"
                 onClick={handleLogout}
@@ -109,6 +115,12 @@ const DirectorDashboard = () => {
                 className="inline-flex items-center gap-2 rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-700"
               >
                 Track Course Progress
+              </Link>
+              <Link
+                to="/director/fees"
+                className="inline-flex items-center gap-2 rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700"
+              >
+                Fee Management
               </Link>
             </div>
 
